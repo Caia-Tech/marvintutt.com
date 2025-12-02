@@ -1,0 +1,20 @@
+{
+  "name": "marvintutt.com-main",
+  "version": "1.0.0",
+  "description": "Marvin Tutt Campaign Site - Tutt for the People",
+  "main": "script.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed"
+  },
+  "keywords": [],
+  "author": "Marvin Tutt",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "playwright": "^1.57.0",
+    "vitest": "^4.0.14"
+  }
+}
