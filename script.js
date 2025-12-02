@@ -1,3 +1,6 @@
+// Quote Rotation System imports
+import { quotes, getRandomQuoteIndex, formatQuote, getQuoteByIndex } from './quotes.js';
+
 // Three.js Galaxy Animation
 let scene, camera, renderer, stars, starGeometry, nebula;
 let time = 0;
@@ -316,8 +319,6 @@ function typeWriter() {
 window.addEventListener('load', typeWriter);
 
 // Quote Rotation System
-import { quotes, getRandomQuoteIndex, formatQuote, getQuoteByIndex } from './quotes.js';
-
 let currentQuoteIndex = -1;
 
 function displayQuote(index) {
