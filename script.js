@@ -316,34 +316,9 @@ function typeWriter() {
 window.addEventListener('load', typeWriter);
 
 // Quote Rotation System
-const quotes = [
-    { text: "Power concedes nothing without a demand. It never did and it never will.", author: "Frederick Douglass" },
-    { text: "The limits of tyrants are prescribed by the endurance of those whom they oppress.", author: "Frederick Douglass" },
-    { text: "If there is no struggle, there is no progress.", author: "Frederick Douglass" },
-    { text: "Where you see wrong or inequality or injustice, speak out, because this is your country.", author: "Thurgood Marshall" },
-    { text: "Sunlight is the best disinfectant.", author: "Louis Brandeis" },
-    { text: "Injustice anywhere is a threat to justice everywhere.", author: "Martin Luther King Jr." },
-    { text: "The arc of the moral universe is long, but it bends toward justice.", author: "Martin Luther King Jr." },
-    { text: "Truth is powerful and it prevails.", author: "Sojourner Truth" },
-    { text: "The courts of this country should not be the places where resolution of disputes begins. They should be the places where the disputes end.", author: "Ruth Bader Ginsburg" },
-    { text: "Liberty lies in the hearts of men and women; when it dies there, no constitution, no law, no court can save it.", author: "Learned Hand" },
-    { text: "If men were angels, no government would be necessary.", author: "James Madison" },
-    { text: "The only thing necessary for the triumph of evil is for good men to do nothing.", author: "Edmund Burke" },
-    { text: "Eternal vigilance is the price of liberty.", author: "Thomas Jefferson" },
-    { text: "First they ignore you, then they laugh at you, then they fight you, then you win.", author: "Mahatma Gandhi" },
-    { text: "You may not control all the events that happen to you, but you can decide not to be reduced by them.", author: "Maya Angelou" },
-    { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" }
-];
+import { quotes, getRandomQuoteIndex, formatQuote, getQuoteByIndex } from './quotes.js';
 
 let currentQuoteIndex = -1;
-
-function getRandomQuoteIndex() {
-    let newIndex;
-    do {
-        newIndex = Math.floor(Math.random() * quotes.length);
-    } while (newIndex === currentQuoteIndex && quotes.length > 1);
-    return newIndex;
-}
 
 function displayQuote(index) {
     const quoteText = document.getElementById('quoteText');
@@ -373,7 +348,7 @@ function displayQuote(index) {
 }
 
 function showNextQuote() {
-    const nextIndex = getRandomQuoteIndex();
+    const nextIndex = getRandomQuoteIndex(currentQuoteIndex, quotes.length);
     displayQuote(nextIndex);
 }
 
